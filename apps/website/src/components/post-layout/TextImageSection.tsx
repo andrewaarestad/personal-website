@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { normalizeText } from "./normalizeText";
+import { RichText } from "./RichText";
 import type { TextImageSectionProps } from "./types";
 
 /**
@@ -7,10 +7,8 @@ import type { TextImageSectionProps } from "./types";
  *
  * Renders text alongside an image in a responsive grid layout.
  * Supports two layout modes: image-left and image-right.
- * Supports both plain text (via text prop) and rich HTML content (via children).
- *
- * The text prop normalizes whitespace so authors can wrap lines freely
- * in source code. Double newlines create separate paragraphs.
+ * Takes plain text (via `text`) or rich content (via children), with the same
+ * typography as TextSection.
  *
  * On mobile, the image always appears above the text regardless of layout.
  *
@@ -18,7 +16,6 @@ import type { TextImageSectionProps } from "./types";
  * ```tsx
  * // Plain text - wrap freely, double newline = new paragraph
  * <TextImageSection
- *   key="feature-1"
  *   text={`Our platform uses advanced machine learning
  *     algorithms to process sensor data in real-time.
  *
@@ -31,7 +28,6 @@ import type { TextImageSectionProps } from "./types";
  *
  * // Rich HTML content
  * <TextImageSection
- *   key="feature-1"
  *   imageUrl="/images/ml-architecture.jpg"
  *   imageAlt="Machine learning architecture diagram"
  *   layout="image-left"
@@ -44,7 +40,7 @@ export function TextImageSection({
   text,
   children,
   imageUrl,
-  imageAlt = "Project image",
+  imageAlt,
   layout,
 }: TextImageSectionProps) {
   const isImageLeft = layout === "image-left";
@@ -56,16 +52,8 @@ export function TextImageSection({
       }`}
     >
       {/* Text Content */}
-      <div className={`space-y-4 ${isImageLeft ? "md:order-2" : "md:order-1"}`}>
-        {text ? (
-          normalizeText(text).map((paragraph, index) => (
-            <p key={index} className="text-body-lg text-text-secondary leading-relaxed">
-              {paragraph}
-            </p>
-          ))
-        ) : (
-          <div className="text-body-lg text-text-secondary leading-relaxed">{children}</div>
-        )}
+      <div className={isImageLeft ? "md:order-2" : "md:order-1"}>
+        <RichText text={text}>{children}</RichText>
       </div>
 
       {/* Image */}

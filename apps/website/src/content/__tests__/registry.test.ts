@@ -8,6 +8,7 @@ import {
   getProjectIndexEntries,
   getPublishedEntries,
   isIsoDate,
+  requireEntryLink,
   sortEntries,
   validateEntries,
   type ContentEntry,
@@ -134,5 +135,23 @@ describe("formatting", () => {
   it("validates ISO dates", () => {
     expect(isIsoDate("2024-02-29")).toBe(true);
     expect(isIsoDate("2023-02-29")).toBe(false);
+  });
+});
+
+describe("requireEntryLink", () => {
+  const entries = [entry({ repositoryUrl: "https://github.com/example/repo" })];
+
+  it("returns the link when the entry has it", () => {
+    expect(requireEntryLink("/projects/example", "repositoryUrl", entries)).toBe(
+      "https://github.com/example/repo"
+    );
+  });
+
+  it("throws when the entry lacks the link", () => {
+    expect(() => requireEntryLink("/projects/example", "paperUrl", entries)).toThrow(/paperUrl/);
+  });
+
+  it("throws when the page isn't registered", () => {
+    expect(() => requireEntryLink("/projects/missing", "repositoryUrl", entries)).toThrow();
   });
 });

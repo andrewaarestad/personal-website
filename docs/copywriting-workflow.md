@@ -576,11 +576,15 @@ Create a Next.js page in `apps/website/src/app/[route]/page.tsx`
 
 **Template Structure:**
 
+Register the page in `apps/website/src/content/registry.ts` first (see
+[publishing.md](./publishing.md)); its title, summary and dates drive the metadata and the header.
+
 ```typescript
 import type { Metadata } from "next";
+import { getPageMetadata } from "@/lib/publishing/metadata";
 import {
   PostLayout,
-  H1Section,
+  PostHeader,
   H2Section,
   TextSection,
   ImageSection,
@@ -588,72 +592,46 @@ import {
   DataVisualizationSection,
 } from "@/components/post-layout";
 
-export const metadata: Metadata = {
-  title: "[Page Title] - Andrew Aarestad",
-  description: "[Concise 1-2 sentence description for SEO]",
-};
+const PAGE_PATH = "/projects/[slug]";
+
+export const metadata: Metadata = getPageMetadata(PAGE_PATH);
 
 export default function YourPage() {
   return (
     <PostLayout>
-      {[
-        // Section 1: Title
-        <H1Section
-          key="title"
-          text="[Your Main Title]"
-        />,
+      {/* Title, byline and JSON-LD from the registry */}
+      <PostHeader path={PAGE_PATH} />
 
-        // Section 2: Introduction
-        <TextSection
-          key="intro"
-          text="[Your introduction text. Can be multi-paragraph with \n\n between paragraphs.]"
-        />,
+      {/* Introduction */}
+      <TextSection text="[Your introduction text. Can be multi-paragraph with \n\n between paragraphs.]" />
 
-        // Section 3: First Major Section
-        <H2Section key="section1-heading" text="[Section Heading]" />,
+      {/* First major section */}
+      <H2Section text="[Section Heading]" />
+      <TextSection text="[Section body text]" />
 
-        <TextSection
-          key="section1-text"
-          text="[Section body text]"
-        />,
+      {/* Text with image */}
+      <TextImageSection
+        text="[Your text content]"
+        imageUrl="[URL or placeholder]"
+        imageAlt="[Descriptive alt text]"
+        layout="image-left" // or "image-right"
+      />
 
-        // Section 4: Text with Image
-        <TextImageSection
-          key="section2"
-          text="[Your text content]"
-          imageUrl="[URL or placeholder]"
-          imageAlt="[Descriptive alt text]"
-          layout="image-left"  // or "image-right"
-        />,
+      {/* Full-width image */}
+      <ImageSection imageUrl="[URL or placeholder]" alt="[Descriptive alt text]" />
 
-        // Section 5: Full-width image
-        <ImageSection
-          key="diagram"
-          imageUrl="[URL or placeholder]"
-          alt="[Descriptive alt text]"
-        />,
+      {/* Data visualization (if applicable) */}
+      <DataVisualizationSection title="[Chart Title]" description="[Chart description]">
+        {/* <YourChartComponent data={data} /> */}
+        <div className="h-96 flex items-center justify-center bg-surface border border-border-light rounded">
+          <p className="text-text-tertiary">[Placeholder for chart - component to be built]</p>
+        </div>
+      </DataVisualizationSection>
 
-        // Section 6: Data visualization (if applicable)
-        <DataVisualizationSection
-          key="chart"
-          title="[Chart Title]"
-          description="[Chart description]"
-        >
-          {/* Your chart component goes here */}
-          {/* <YourChartComponent data={data} /> */}
-          <div className="h-96 flex items-center justify-center bg-surface border border-border-light rounded">
-            <p className="text-text-tertiary">[Placeholder for chart - component to be built]</p>
-          </div>
-        </DataVisualizationSection>,
+      {/* ... more sections following your outline ... */}
 
-        // ... more sections following your outline ...
-
-        // Final section: Conclusion
-        <TextSection
-          key="conclusion"
-          text="[Your conclusion text]"
-        />,
-      ]}
+      {/* Conclusion */}
+      <TextSection text="[Your conclusion text]" />
     </PostLayout>
   );
 }
@@ -749,7 +727,6 @@ If your outline includes interactive elements not yet built:
 // - Track user progress
 // - Accessible keyboard navigation
 <DataVisualizationSection
-  key="quiz"
   title="Test Your Understanding"
   description="This section would include an interactive quiz once the component is built."
 >
@@ -865,20 +842,35 @@ Review on Vercel preview URL on multiple devices.
 
 Quick reference for all available section components.
 
-### H1Section - Main Page Title
+### PostHeader - Registered Page Header
 
-**Purpose:** Primary page heading, used once at the top
+**Purpose:** Title, byline and JSON-LD for a page in the content registry. Use it first on
+every registered page; the title comes from the registry, so it can't drift from the metadata.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
+- `path` (string, required): The page's registry path, e.g. `"/projects/my-project"`
+
+**Example:**
+
+```typescript
+<PostHeader path={PAGE_PATH} />
+```
+
+---
+
+### H1Section - Main Page Title
+
+**Purpose:** A bare page heading, for pages that aren't in the registry (PostHeader uses it)
+
+**Props:**
+
 - `text` (string, required): The heading text
 
 **Example:**
 
 ```typescript
 <H1Section
-  key="title"
   text="Building a Real-Time Anomaly Detection System"
 />
 ```
@@ -893,14 +885,12 @@ Quick reference for all available section components.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
 - `text` (string, required): The heading text
 
 **Example:**
 
 ```typescript
 <H2Section
-  key="approach-heading"
   text="Our Approach"
 />
 ```
@@ -915,14 +905,12 @@ Quick reference for all available section components.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
 - `text` (string, required): The text content (supports multi-paragraph with `\n\n`)
 
 **Example:**
 
 ```typescript
 <TextSection
-  key="intro"
   text="This project demonstrates how combining unsupervised learning with domain expertise can dramatically improve operational reliability.\n\nWe reduced false positives by 82% while catching critical issues hours earlier than traditional threshold-based alerts."
 />
 ```
@@ -937,15 +925,13 @@ Quick reference for all available section components.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
 - `imageUrl` (string, required): Image source URL
-- `alt` (string, optional): Alt text for accessibility
+- `alt` (string, required): Describe what the image shows
 
 **Example:**
 
 ```typescript
 <ImageSection
-  key="architecture"
   imageUrl="https://placehold.co/1200x600/4F46E5/FFFFFF/png?text=System+Architecture"
   alt="System architecture diagram showing data flow"
 />
@@ -961,17 +947,15 @@ Quick reference for all available section components.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
 - `text` (string, required): The text content
 - `imageUrl` (string, required): Image source URL
-- `imageAlt` (string, optional): Alt text
+- `imageAlt` (string, required): Describe what the image shows
 - `layout` ("image-left" | "image-right", required): Image position
 
 **Example:**
 
 ```typescript
 <TextImageSection
-  key="approach-visual"
   text="Our approach combined unsupervised learning with domain expertise. We built a multi-stage pipeline that first reduced dimensionality using autoencoders, then applied isolation forests for anomaly scoring."
   imageUrl="https://placehold.co/800x600/7C3AED/FFFFFF/png?text=ML+Pipeline"
   imageAlt="Machine learning pipeline diagram"
@@ -989,7 +973,6 @@ Quick reference for all available section components.
 
 **Props:**
 
-- `key` (string, required): Unique identifier
 - `title` (string, optional): Chart title
 - `description` (string, optional): Chart description
 - `children` (ReactNode, required): The chart/visualization component
@@ -998,7 +981,6 @@ Quick reference for all available section components.
 
 ```typescript
 <DataVisualizationSection
-  key="flow-chart"
   title="Real-Time Flow Detection"
   description="Interactive visualization showing water usage patterns detected by our IoT sensor system."
 >

@@ -62,9 +62,9 @@ For long-form content, use the PostLayout component system:
 
 **Available Components:**
 
-- `H1Section` - Main page title
+- `PostHeader` - Title, byline and JSON-LD for a registered page (`H1Section` for a bare title)
 - `H2Section` - Section headings
-- `TextSection` - Body text (supports multi-paragraph)
+- `TextSection` - Body text (supports multi-paragraph); `CodeBlock` for code inside it
 - `ImageSection` - Full-width images
 - `TextImageSection` - Text + image side-by-side (image-left or image-right)
 - `DataVisualizationSection` - Charts, graphs, interactive widgets
@@ -74,26 +74,22 @@ For long-form content, use the PostLayout component system:
 ```typescript
 import {
   PostLayout,
-  H1Section,
+  PostHeader,
   H2Section,
   TextSection,
   ImageSection,
 } from "@/components/post-layout";
 
+const PAGE_PATH = "/projects/my-story"; // registered in src/content/registry.ts
+
 export default function MyStory() {
   return (
     <PostLayout>
-      {[
-        <H1Section key="title" text="My Story Title" />,
-        <TextSection key="intro" text="Introduction paragraph..." />,
-        <H2Section key="section1" text="The Challenge" />,
-        <TextSection key="problem" text="Problem description..." />,
-        <ImageSection
-          key="diagram"
-          imageUrl="https://..."
-          alt="Descriptive alt text"
-        />,
-      ]}
+      <PostHeader path={PAGE_PATH} />
+      <TextSection text="Introduction paragraph..." />
+      <H2Section text="The Challenge" />
+      <TextSection text="Problem description..." />
+      <ImageSection imageUrl="https://..." alt="Descriptive alt text" />
     </PostLayout>
   );
 }
