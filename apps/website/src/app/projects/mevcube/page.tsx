@@ -10,7 +10,7 @@ import {
   TextSection,
   DataVisualizationSection,
 } from "@/components/post-layout";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import { MevCube } from "@/components/mevcube/MevCube";
 
 const PAGE_PATH = "/projects/mevcube";
@@ -79,8 +79,8 @@ export default function MevCubePage() {
         </DataVisualizationSection>,
 
         <div key="github-top" className="flex flex-wrap justify-center gap-4">
-          <GitHubButton text="Contracts" url={CONTRACTS_URL} />
-          <GitHubButton text="Front end" url={FRONTEND_URL} />
+          <ExternalLinkButton icon="github" text="Contracts" url={CONTRACTS_URL} />
+          <ExternalLinkButton icon="github" text="Front end" url={FRONTEND_URL} />
         </div>,
 
         <H2Section key="state-heading" text="Storing the cube state on-chain" />,
@@ -206,8 +206,8 @@ for i in 0..29:
         />,
 
         <div key="github-bottom" className="flex flex-wrap justify-center gap-4">
-          <GitHubButton text="Contracts" url={CONTRACTS_URL} />
-          <GitHubButton text="Front end" url={FRONTEND_URL} />
+          <ExternalLinkButton icon="github" text="Contracts" url={CONTRACTS_URL} />
+          <ExternalLinkButton icon="github" text="Front end" url={FRONTEND_URL} />
         </div>,
       ]}
     </PostLayout>

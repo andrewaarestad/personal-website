@@ -1,11 +1,12 @@
+import type { Metadata } from "next";
 import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
 import { Button } from "@/components/ui/button";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 
-export const metadata = {
-  title: "Dark Mode Theme Test | Personal Website",
+export const metadata: Metadata = {
+  title: "Dark Mode Theme Test",
   description: "Test page for verifying dark mode implementation",
 };
 

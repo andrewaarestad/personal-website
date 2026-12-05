@@ -6,7 +6,7 @@ import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
 
 export const metadata: Metadata = {
-  title: "Color Palette Exploration | Design Preview",
+  title: "Design Preview: Color Palette Exploration",
   description: "Exploring alternative color palette options for the design system",
 };
 

@@ -1,12 +1,24 @@
+import { ExternalLinkIcon, GitHubIcon } from "@/components/icons";
 import { cn } from "@/lib/utils";
 
-interface ExternalLinkButtonProps {
+const ICONS = { external: ExternalLinkIcon, github: GitHubIcon } as const;
+
+export interface ExternalLinkButtonProps {
   text: string;
   url: string;
+  /** Leading icon. Use "github" for repository and profile links. Defaults to "external". */
+  icon?: keyof typeof ICONS;
   className?: string;
 }
 
-export function ExternalLinkButton({ text, url, className }: ExternalLinkButtonProps) {
+/** High-contrast pill link that opens an external page in a new tab. */
+export function ExternalLinkButton({
+  text,
+  url,
+  icon = "external",
+  className,
+}: ExternalLinkButtonProps) {
+  const Icon = ICONS[icon];
   return (
     <a
       href={url}
@@ -19,20 +31,7 @@ export function ExternalLinkButton({ text, url, className }: ExternalLinkButtonP
         className
       )}
     >
-      <svg
-        className="w-6 h-6 group-hover:text-brand transition-colors"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-      >
-        <path d="M15 3h6v6" />
-        <path d="M10 14 21 3" />
-        <path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" />
-      </svg>
+      <Icon className="w-6 h-6 group-hover:text-brand transition-colors" />
       {text}
     </a>
   );

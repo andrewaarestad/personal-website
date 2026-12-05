@@ -19,17 +19,22 @@ const base: ContentEntry = {
 describe("buildEntryMetadata", () => {
   it("sets canonical, RSS alternate, Open Graph and Twitter fields", () => {
     const metadata = buildEntryMetadata(base);
-    expect(metadata.title).toBe("Kinetics & <Models> - Andrew Aarestad");
+    // Bare title: the root layout's template adds the site name.
+    expect(metadata.title).toBe("Kinetics & <Models>");
     expect(metadata.description).toBe(base.summary);
     expect(metadata.alternates?.canonical).toBe("/projects/example");
     expect(metadata.alternates?.types).toHaveProperty("application/rss+xml");
     expect(metadata.openGraph).toMatchObject({
       type: "article",
+      title: "Kinetics & <Models> - Andrew Aarestad",
       url: "https://www.andrewaarestad.com/projects/example",
       images: [{ url: "/img/example.png", alt: "Example" }],
     });
     expect(metadata.openGraph).not.toHaveProperty("publishedTime");
-    expect(metadata.twitter).toMatchObject({ card: "summary_large_image" });
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: "Kinetics & <Models> - Andrew Aarestad",
+    });
     expect(metadata.robots).toBeUndefined();
   });
 

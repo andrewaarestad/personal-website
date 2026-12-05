@@ -20,14 +20,16 @@ export function pageTitle(title: string): string {
 
 /** Maps a registry entry to Next.js Metadata (title, description, canonical, OG, Twitter). */
 export function buildEntryMetadata(entry: ContentEntry): Metadata {
-  const title = pageTitle(entry.title);
+  // The layout's title template turns the bare title into "<title> - <site>".
+  // Open Graph and Twitter don't use the template, so they get the full title.
+  const fullTitle = pageTitle(entry.title);
   const image = entry.image
     ? { url: entry.image.url, alt: entry.image.alt }
     : { url: DEFAULT_OG_IMAGE, alt: SITE_NAME };
   const isDraft = entry.status === "draft";
 
   return {
-    title,
+    title: entry.title,
     description: entry.summary,
     authors: entry.authors,
     keywords: entry.tags.length > 0 ? entry.tags : undefined,
@@ -37,7 +39,7 @@ export function buildEntryMetadata(entry: ContentEntry): Metadata {
       type: "article",
       url: absoluteUrl(entry.path),
       siteName: SITE_NAME,
-      title,
+      title: fullTitle,
       description: entry.summary,
       images: [image],
       ...(entry.publishedAt ? { publishedTime: entry.publishedAt } : {}),
@@ -47,7 +49,7 @@ export function buildEntryMetadata(entry: ContentEntry): Metadata {
     },
     twitter: {
       card: entry.image ? "summary_large_image" : "summary",
-      title,
+      title: fullTitle,
       description: entry.summary,
       images: [image.url],
     },
