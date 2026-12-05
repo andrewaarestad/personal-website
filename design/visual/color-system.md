@@ -85,11 +85,11 @@ These are the "artist's paints" - bold, saturated colors inspired by primary hue
 
 | Name          | Hex       | RGB                | Usage                               |
 | ------------- | --------- | ------------------ | ----------------------------------- |
-| Success       | `#10B981` | rgb(16, 185, 129)  | Success messages, confirmations     |
-| Success Light | `#D1FAE5` | rgb(209, 250, 229) | Success backgrounds                 |
+| Success       | `#21C45D` | rgb(33, 196, 93)   | Success messages, confirmations     |
+| Success Light | `#BEF4D2` | rgb(190, 244, 210) | Success backgrounds                 |
 | Error         | `#EF4444` | rgb(239, 68, 68)   | Error messages, destructive actions |
 | Error Light   | `#FEE2E2` | rgb(254, 226, 226) | Error backgrounds                   |
-| Warning       | `#F59E0B` | rgb(245, 158, 11)  | Warnings, cautions                  |
+| Warning       | `#F97015` | rgb(249, 112, 21)  | Warnings, cautions                  |
 | Warning Light | `#FEF3C7` | rgb(254, 243, 199) | Warning backgrounds                 |
 | Info          | `#3B82F6` | rgb(59, 130, 246)  | Informational messages              |
 | Info Light    | `#DBEAFE` | rgb(219, 234, 254) | Info backgrounds                    |

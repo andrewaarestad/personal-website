@@ -11,7 +11,7 @@ import type { Face } from "./types";
  */
 export const FACE_HEX: Record<Face, string> = {
   U: "#FFFFFF", // white (surface)
-  D: "#F59E0B", // amber (warning)
+  D: "#F59E0B", // amber
   R: "#EF4444", // red (brand)
   L: "#3B82F6", // blue (info)
   F: "#84CC16", // lime (highlight)

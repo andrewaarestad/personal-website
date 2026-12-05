@@ -6,7 +6,7 @@
   :root {
     /* ============================================
        Custom Design System - Light Mode
-       Source: apps/website/design/visual/color-system.md
+       Source: design/visual/color-system.md
 
        These CSS custom properties are the single source of truth for colors.
        They enable dark mode support and consistent theming throughout the app.
@@ -62,21 +62,21 @@
 
     --brand-secondary-light: 189 94% 91%; /* #CFFAFE */
     --brand-secondary: 189 94% 43%; /* #06B6D4 Cyan */
-    --brand-secondary-dark: 189 85% 35%; /* #0891B2 */
+    --brand-secondary-dark: 189 85% 35%; /* #0D8EA5 */
 
-    --highlight-light: 84 81% 88%; /* #ECFCCB */
+    --highlight-light: 84 81% 88%; /* #E5F9C8 */
     --highlight: 84 81% 44%; /* #84CC16 Lime */
-    --highlight-dark: 84 65% 35%; /* #65A30D */
+    --highlight-dark: 84 65% 35%; /* #65931F */
 
     /* Semantic Colors */
-    --success-light: 142 71% 85%; /* #D1FAE5 */
-    --success: 142 71% 45%; /* #10B981 */
+    --success-light: 142 71% 85%; /* #BEF4D2 */
+    --success: 142 71% 45%; /* #21C45D */
 
     --error-light: 0 84% 94%; /* #FEE2E2 */
     --error: 0 84% 60%; /* #EF4444 */
 
     --warning-light: 45 93% 89%; /* #FEF3C7 */
-    --warning: 24 95% 53%; /* #F59E0B */
+    --warning: 24 95% 53%; /* #F97015 */
 
     --info-light: 214 95% 93%; /* #DBEAFE */
     --info: 217 91% 60%; /* #3B82F6 */
@@ -84,7 +84,7 @@
     /* Text Colors */
     --text-primary: 220 13% 11%; /* #1A1A1A */
     --text-secondary: 220 9% 46%; /* #6B7280 */
-    --text-tertiary: 220 6% 62%; /* #9CA3AF */
+    --text-tertiary: 220 6% 62%; /* #989CA4 */
 
     /* Border Colors */
     --border-light: 220 13% 91%; /* #E5E7EB */
@@ -107,7 +107,7 @@
   .dark {
     /* ============================================
        Custom Design System - Dark Mode
-       Source: apps/website/design/visual/color-system.md
+       Source: design/visual/color-system.md
 
        Dark mode values maintain visual hierarchy while adapting to
        low-light environments. Accent colors remain consistent with
@@ -171,11 +171,11 @@
     /* Text Colors - Dark Mode */
     --text-primary: 220 13% 91%; /* #E5E7EB Light text */
     --text-secondary: 220 9% 64%; /* #9CA3AF Medium gray */
-    --text-tertiary: 220 6% 52%; /* #6B7280 Dimmer text */
+    --text-tertiary: 220 6% 52%; /* #7D828C Dimmer text */
 
     /* Border Colors - Dark Mode */
-    --border-light: 220 21% 18%; /* #2D333A Subtle border */
-    --border-default: 220 21% 22%; /* #353B43 Default border */
+    --border-light: 220 21% 18%; /* #242B38 Subtle border */
+    --border-default: 220 21% 22%; /* #2C3444 Default border */
 
     /* Gradients - Slightly more visible in dark mode */
     --gradient-brand-subtle: 0 84% 60% / 0.08; /* Subtle red glow */

@@ -78,9 +78,9 @@ Now extract and organize all user-facing text from the page.
 Before analyzing the copy, refresh your understanding of the brand guidelines.
 
 1. **Read the brand documentation files:**
-   - `apps/website/design/brand/guidelines.md` - Mission, values, personality, positioning
-   - `apps/website/design/brand/voice-tone.md` - Voice characteristics, writing style, tone spectrum, do's and don'ts
-   - `apps/website/design/brand/persona.md` - Target audience
+   - `design/brand/guidelines.md` - Mission, values, personality, positioning
+   - `design/brand/voice-tone.md` - Voice characteristics, writing style, tone spectrum, do's and don'ts
+   - `design/brand/persona.md` - Target audience
 
 2. **Internalize the key principles:**
    - Voice: Genuine, technical, pragmatic, dry but not cynical

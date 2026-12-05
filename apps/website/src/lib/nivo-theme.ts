@@ -4,7 +4,7 @@ import type { PartialTheme } from "@nivo/theming";
  * Shared Nivo chart theme matching the Electric Modern design system
  *
  * This theme ensures all charts across the site have consistent:
- * - Typography (Inter font family)
+ * - Typography (the site's Inter, via the next/font CSS variable)
  * - Colors (infrastructure colors adapt to light/dark mode; brand colors remain consistent)
  * - Spacing and sizing
  * - Grid and axis styling
@@ -22,13 +22,36 @@ import type { PartialTheme } from "@nivo/theming";
  * }
  * ```
  */
+/** next/font registers Inter under a generated name; the CSS variable points at it. */
+const FONT_FAMILY = "var(--font-inter), system-ui, -apple-system, sans-serif";
+
+/**
+ * The design tokens the chart theme uses, as hex (Nivo needs literal colors).
+ * They mirror variables in app/globals.css; a test keeps them in sync.
+ */
+export const CHART_PALETTE = {
+  light: {
+    textPrimary: "#181B20", // --text-primary
+    textSecondary: "#6B7280", // --text-secondary
+    border: "#E5E7EB", // --border-light
+    surface: "#FFFFFF", // --card
+  },
+  dark: {
+    textPrimary: "#E5E7EB", // --text-primary
+    textSecondary: "#9BA0AB", // --text-secondary
+    border: "#242B38", // --border-light
+    surface: "#161A22", // --card
+  },
+} as const;
+
 export function getNivoTheme(isDark: boolean): PartialTheme {
+  const c = CHART_PALETTE[isDark ? "dark" : "light"];
   return {
-    // Typography - Match Inter font from design system
+    // Typography - the site's sans font
     text: {
-      fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+      fontFamily: FONT_FAMILY,
       fontSize: 14,
-      fill: isDark ? "#9CA3AF" : "#6B7280", // text-secondary
+      fill: c.textSecondary, // text-secondary
     },
 
     // Background
@@ -38,27 +61,27 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     axis: {
       domain: {
         line: {
-          stroke: isDark ? "#2D333A" : "#E5E7EB", // border-light
+          stroke: c.border, // border-light
           strokeWidth: 1,
         },
       },
       ticks: {
         line: {
-          stroke: isDark ? "#2D333A" : "#E5E7EB", // border-light
+          stroke: c.border, // border-light
           strokeWidth: 1,
         },
         text: {
-          fill: isDark ? "#9CA3AF" : "#6B7280", // text-secondary
+          fill: c.textSecondary, // text-secondary
           fontSize: 12,
-          fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+          fontFamily: FONT_FAMILY,
         },
       },
       legend: {
         text: {
-          fill: isDark ? "#E5E7EB" : "#1A1A1A", // text-primary
+          fill: c.textPrimary, // text-primary
           fontSize: 14,
           fontWeight: 600,
-          fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+          fontFamily: FONT_FAMILY,
         },
       },
     },
@@ -66,7 +89,7 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     // Grid styling
     grid: {
       line: {
-        stroke: isDark ? "#2D333A" : "#E5E7EB", // border-light
+        stroke: c.border, // border-light
         strokeWidth: 1,
         strokeDasharray: "4 4", // Subtle dashed grid
       },
@@ -75,17 +98,17 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     // Legends
     legends: {
       text: {
-        fill: isDark ? "#E5E7EB" : "#1A1A1A", // text-primary
+        fill: c.textPrimary, // text-primary
         fontSize: 14,
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontFamily: FONT_FAMILY,
       },
       ticks: {
         line: {
-          stroke: isDark ? "#2D333A" : "#E5E7EB",
+          stroke: c.border,
           strokeWidth: 1,
         },
         text: {
-          fill: isDark ? "#9CA3AF" : "#6B7280",
+          fill: c.textSecondary,
           fontSize: 12,
         },
       },
@@ -94,16 +117,16 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     // Tooltip styling
     tooltip: {
       container: {
-        background: isDark ? "#1A1F25" : "#FFFFFF", // card surface
-        color: isDark ? "#E5E7EB" : "#1A1A1A", // text-primary
+        background: c.surface, // card surface
+        color: c.textPrimary, // text-primary
         fontSize: 14,
         borderRadius: "0.5rem", // --radius
         boxShadow: isDark
           ? "0 10px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.3)"
           : "0 10px 25px -5px rgb(0 0 0 / 0.15), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
         padding: "12px 16px",
-        border: isDark ? "1px solid #2D333A" : "1px solid #E5E7EB", // border-light
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        border: `1px solid ${c.border}`, // border-light
+        fontFamily: FONT_FAMILY,
       },
       basic: {
         whiteSpace: "pre-wrap",
@@ -125,30 +148,30 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     // Labels
     labels: {
       text: {
-        fill: isDark ? "#E5E7EB" : "#1A1A1A", // text-primary
+        fill: c.textPrimary, // text-primary
         fontSize: 12,
         fontWeight: 600,
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontFamily: FONT_FAMILY,
       },
     },
 
     // Dots
     dots: {
       text: {
-        fill: isDark ? "#E5E7EB" : "#1A1A1A",
+        fill: c.textPrimary,
         fontSize: 12,
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontFamily: FONT_FAMILY,
       },
     },
 
     // Markers
     markers: {
-      lineColor: isDark ? "#2D333A" : "#E5E7EB",
+      lineColor: c.border,
       lineStrokeWidth: 1,
       text: {
-        fill: isDark ? "#E5E7EB" : "#1A1A1A",
+        fill: c.textPrimary,
         fontSize: 12,
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontFamily: FONT_FAMILY,
         outlineWidth: 0,
         outlineColor: "transparent",
         outlineOpacity: 1,
@@ -158,28 +181,28 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
     // Annotations
     annotations: {
       text: {
-        fill: isDark ? "#E5E7EB" : "#1A1A1A",
+        fill: c.textPrimary,
         fontSize: 12,
-        fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        fontFamily: FONT_FAMILY,
         outlineWidth: 2,
-        outlineColor: isDark ? "#1A1F25" : "#FFFFFF",
+        outlineColor: c.surface,
       },
       link: {
-        stroke: isDark ? "#2D333A" : "#E5E7EB",
+        stroke: c.border,
         strokeWidth: 1,
         outlineWidth: 2,
-        outlineColor: isDark ? "#1A1F25" : "#FFFFFF",
+        outlineColor: c.surface,
       },
       outline: {
-        stroke: isDark ? "#2D333A" : "#E5E7EB",
+        stroke: c.border,
         strokeWidth: 2,
         outlineWidth: 2,
-        outlineColor: isDark ? "#1A1F25" : "#FFFFFF",
+        outlineColor: c.surface,
       },
       symbol: {
-        fill: isDark ? "#2D333A" : "#E5E7EB",
+        fill: c.border,
         outlineWidth: 2,
-        outlineColor: isDark ? "#1A1F25" : "#FFFFFF",
+        outlineColor: c.surface,
       },
     },
   };
@@ -191,13 +214,13 @@ export function getNivoTheme(isDark: boolean): PartialTheme {
  */
 export const chartColors = {
   // Primary brand colors
-  brand: "#EF4444", // Bright Red
-  brandSecondary: "#06B6D4", // Cyan
-  highlight: "#84CC16", // Lime
+  brand: "#EF4444", // Bright Red (--brand)
+  brandSecondary: "#06B6D4", // Cyan (--brand-secondary)
+  highlight: "#84CC16", // Lime (--highlight)
 
   // Semantic colors
-  success: "#10B981", // Success green
-  warning: "#F59E0B", // Warning orange
+  success: "#21C45D", // Success green (--success)
+  warning: "#F97015", // Warning orange (--warning)
   error: "#EF4444", // Error red
   info: "#3B82F6", // Info blue
 
@@ -206,8 +229,8 @@ export const chartColors = {
     "#06B6D4", // Cyan - primary for most charts
     "#EF4444", // Red
     "#84CC16", // Lime
-    "#10B981", // Green
-    "#F59E0B", // Orange
+    "#21C45D", // Green (success)
+    "#F97015", // Orange (warning)
     "#3B82F6", // Blue
     "#8B5CF6", // Purple
     "#EC4899", // Pink
