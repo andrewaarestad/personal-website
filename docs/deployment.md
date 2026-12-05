@@ -52,7 +52,8 @@ every pull request to `main`. That single Turborepo run covers:
 
 - `//#format:check`: Prettier over the whole repository
 - `lint`: ESLint with the Next.js core-web-vitals and TypeScript rules, zero warnings allowed
-- `type-check`: `tsc --noEmit`
+- `type-check`: `tsc --noEmit`, after `build`, because it reads the route types `next build`
+  writes to `.next/types` (run in parallel, the two raced and failed on half-written files)
 - `build`: `next build`
 - `test`: Vitest
 
