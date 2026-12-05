@@ -14,6 +14,8 @@ export interface ProjectOverviewProps {
   imageFit?: "cover" | "contain";
   /** Optional metadata row (kind, dates, tags) rendered under the title. */
   meta?: ReactNode;
+  /** Preload the image. Set it only for cards visible on first load. */
+  priority?: boolean;
 }
 
 export function ProjectOverview({
@@ -25,6 +27,7 @@ export function ProjectOverview({
   ctaText = "View Project",
   imageFit = "cover",
   meta,
+  priority = false,
 }: ProjectOverviewProps) {
   const imageContainerBg = imageFit === "contain" ? "bg-white" : "bg-surface";
   const imageClass = imageFit === "contain" ? "object-contain p-4" : "object-cover object-top";
@@ -47,7 +50,7 @@ export function ProjectOverview({
                 src={imageUrl}
                 alt={imageAlt ?? ""}
                 fill
-                priority
+                priority={priority}
                 className={imageClass}
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               />

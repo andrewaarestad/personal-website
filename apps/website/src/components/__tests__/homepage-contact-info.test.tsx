@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import type { ComponentProps } from "react";
 import { HomepageContactInfo } from "../homepage-contact-info";
 
@@ -178,6 +179,14 @@ describe("HomepageContactInfo", () => {
 
       // Each contact card should call observe
       expect(observeMock).toHaveBeenCalled();
+    });
+  });
+
+  describe("Without JavaScript", () => {
+    it("server-renders every card visible", () => {
+      const html = renderToString(<HomepageContactInfo />);
+      expect(html).not.toContain("opacity-0");
+      expect(html.match(/opacity-100/g)).toHaveLength(4);
     });
   });
 

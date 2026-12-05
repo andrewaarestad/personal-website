@@ -29,6 +29,8 @@ describe("Button", () => {
       render(<Button variant="emphasis">Click me</Button>);
       const button = screen.getByRole("button");
       expect(button).toHaveClass("bg-black");
+      // Not text-white: bg-black turns white in dark mode.
+      expect(button).toHaveClass("text-canvas");
       expect(button).toHaveClass("hover:bg-black/90");
     });
   });
