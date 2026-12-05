@@ -1,15 +1,6 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { HomepageHero } from "../homepage-hero";
-
-// Mock the Button component to avoid testing shadcn/ui internals
-vi.mock("@/components/ui/button", () => ({
-  Button: ({ children, className, ...props }: any) => (
-    <button className={className} {...props}>
-      {children}
-    </button>
-  ),
-}));
 
 describe("HomepageHero", () => {
   describe("Variant rendering", () => {
@@ -80,11 +71,12 @@ describe("HomepageHero", () => {
       expect(section).toBeInTheDocument();
     });
 
-    it("contains a button element", () => {
+    it("renders the CTA as a link to the projects page", () => {
       render(<HomepageHero />);
 
-      const button = screen.getByRole("button");
-      expect(button).toBeInTheDocument();
+      // Button uses asChild, so the CTA is a real <a>, not a <button>.
+      expect(screen.queryByRole("button")).not.toBeInTheDocument();
+      expect(screen.getByRole("link")).toHaveAttribute("href", "/projects");
     });
 
     it("has proper heading hierarchy with h1", () => {
@@ -97,19 +89,19 @@ describe("HomepageHero", () => {
   });
 
   describe("All variants have consistent structure", () => {
-    it("direct variant has button", () => {
+    it("direct variant links to projects", () => {
       render(<HomepageHero variant="direct" />);
-      expect(screen.getByRole("button")).toBeInTheDocument();
+      expect(screen.getByRole("link")).toHaveAttribute("href", "/projects");
     });
 
-    it("problem-solver variant has button", () => {
+    it("problem-solver variant links to projects", () => {
       render(<HomepageHero variant="problem-solver" />);
-      expect(screen.getByRole("button")).toBeInTheDocument();
+      expect(screen.getByRole("link")).toHaveAttribute("href", "/projects");
     });
 
-    it("understated variant has button", () => {
+    it("understated variant links to projects", () => {
       render(<HomepageHero variant="understated" />);
-      expect(screen.getByRole("button")).toBeInTheDocument();
+      expect(screen.getByRole("link")).toHaveAttribute("href", "/projects");
     });
   });
 });

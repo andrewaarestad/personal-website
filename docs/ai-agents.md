@@ -228,10 +228,10 @@ Break large features into smaller, testable increments:
 ✅ **Good:**
 
 ```
-1. "Create the blog post data model in Prisma schema"
-2. "Add API route to fetch blog posts"
-3. "Create blog post card component"
-4. "Add blog post listing page"
+1. "Register the new article in src/content/registry.ts"
+2. "Create the article page using PostLayout"
+3. "Add a card for it on the listing page"
+4. "Add tests for the new page metadata"
 ```
 
 ❌ **Bad:**
@@ -245,8 +245,7 @@ Break large features into smaller, testable increments:
 Leverage TypeScript for better AI understanding:
 
 - Use explicit types for function parameters and returns
-- Export types from shared packages
-- Use Prisma-generated types for database operations
+- Export types alongside the modules that own them
 
 ### 4. Testing
 
@@ -299,12 +298,10 @@ Ask AI to document complex features:
 ### Creating a Feature
 
 ```
-1. "Add a Comment model to the Prisma schema with user and post relations"
-2. "Generate Prisma client and update types"
-3. "Create API route for fetching comments"
-4. "Create CommentList and CommentForm components"
-5. "Add components to the post detail page"
-6. "Write tests for comment functionality"
+1. "Add a `series` field to ContentEntry and validate it in the registry"
+2. "Show the series in ContentMeta"
+3. "Add a series filter to the projects page"
+4. "Write tests for the new field and filter"
 ```
 
 ### Styling Updates
@@ -328,13 +325,6 @@ Ask AI to document complex features:
 - Server Components by default (Next.js 15)
 - Client Components only when interactivity is needed
 - Use React Server Actions for mutations
-
-### Database Access
-
-- Always import from `@personal-website/db-client`
-- Use Prisma-generated types
-- Handle errors gracefully
-- Use transactions for multi-step operations
 
 ### Styling Guidelines
 
@@ -399,15 +389,14 @@ When working with the monorepo:
 - Test changes across dependent packages
 
 ```
-"Update the db-client package to add a new User method,
-then update the website package to use it in the profile page"
+"Add a shared package under packages/, register it in pnpm-workspace.yaml,
+then import it from the website package"
 ```
 
 ## Resources
 
 - [Next.js Documentation](https://nextjs.org/docs)
 - [shadcn/ui Documentation](https://ui.shadcn.com/)
-- [Prisma Documentation](https://www.prisma.io/docs)
 - [Turborepo Documentation](https://turbo.build/repo/docs)
 - [Playwright Documentation](https://playwright.dev/)
 

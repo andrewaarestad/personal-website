@@ -83,10 +83,10 @@ export default function AmbientTemperatureEstimationPage() {
             {"dT_dev/dt = h · (T_amb − T_dev) + q"}
           </pre>
           <p className="text-body-lg text-text-secondary leading-relaxed">
-            That's it for the physics. <em>h</em> has units of inverse time and sets how quickly the
-            device equilibrates with ambient; <em>q</em> has units of temperature over time and
-            captures the heat the device is adding to itself. Both are device-specific but, for a
-            given device geometry and duty cycle, roughly stationary — which is what makes the
+            That&apos;s it for the physics. <em>h</em> has units of inverse time and sets how
+            quickly the device equilibrates with ambient; <em>q</em> has units of temperature over
+            time and captures the heat the device is adding to itself. Both are device-specific but,
+            for a given device geometry and duty cycle, roughly stationary — which is what makes the
             calibrate-once approach work.
           </p>
           <p className="text-body-lg text-text-secondary leading-relaxed">

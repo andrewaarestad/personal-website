@@ -33,7 +33,7 @@ export default function HomePage() {
             <div className="md:flex-1">
               <h2 className="text-h3 font-bold text-foreground mb-3 pt-4">Design Process</h2>
               <p className="text-body-lg text-text-secondary">
-                This site is built using a design-first workflow with Claude Code's mobile app.
+                This site is built using a design-first workflow with Claude Code&apos;s mobile app.
                 Learn about the phases, explore interactive mood boards, and see the meta-project of
                 building a website about someone who builds websites.
               </p>

@@ -144,8 +144,8 @@ To run checks on a specific package only:
 # Lint only the website app
 pnpm turbo run lint --filter=@personal-website/website
 
-# Test only the db-client package
-pnpm turbo run test --filter=@personal-website/db-client
+# Test only the website package
+pnpm turbo run test --filter=@personal-website/website
 
 # Build only the website app
 pnpm turbo run build --filter=@personal-website/website

@@ -35,10 +35,10 @@ export default function DesignProcessPage() {
             <h2 className="text-h3 font-bold text-black mb-6">A Meta-Project</h2>
             <div className="space-y-4 text-body text-text-secondary max-w-3xl">
               <p>
-                This website is inherently recursive: it's a personal site for a web developer,
+                This website is inherently recursive: it&apos;s a personal site for a web developer,
                 built to showcase the very skills it represents. Rather than just presenting a
-                finished product, I'm documenting the entire design and development process—making
-                the work itself part of the portfolio.
+                finished product, I&apos;m documenting the entire design and development
+                process—making the work itself part of the portfolio.
               </p>
               <p>
                 Transparency is a core value here. Every design decision, iteration, and pivot is
@@ -48,9 +48,9 @@ export default function DesignProcessPage() {
               </p>
               <p>
                 By building in public and treating the process as content, this project becomes more
-                than a website—it's proof of concept for modern web development practices, showing
-                how thoughtful design and AI collaboration can work together to create something
-                meaningful.
+                than a website—it&apos;s proof of concept for modern web development practices,
+                showing how thoughtful design and AI collaboration can work together to create
+                something meaningful.
               </p>
             </div>
           </div>

@@ -180,8 +180,8 @@ export default function ColorExplorationPage() {
           <h2 className="text-h3 font-bold text-black mb-2">Exploratory Color Variations</h2>
           <p className="text-body text-text-secondary max-w-3xl mb-8">
             These are alternative color palette explorations using inline styles. They show
-            different color combinations we've considered but haven't integrated into the component
-            system yet.
+            different color combinations we&apos;ve considered but haven&apos;t integrated into the
+            component system yet.
           </p>
         </PageContainer>
       </Section>

@@ -2,15 +2,14 @@
   "$schema": "https://turbo.build/schema.json",
   "ui": "tui",
   "tasks": {
-    "db:generate": {
+    "//#format:check": {
       "cache": false
     },
     "build": {
-      "dependsOn": ["^build", "^db:generate"],
+      "dependsOn": ["^build"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
     "dev": {
-      "dependsOn": ["^db:generate"],
       "cache": false,
       "persistent": true
     },
@@ -18,16 +17,13 @@
       "dependsOn": ["^build"]
     },
     "type-check": {
-      "dependsOn": ["build", "^build", "^db:generate"]
+      "dependsOn": ["^build"]
     },
     "test": {
-      "dependsOn": ["^build", "^db:generate"]
-    },
-    "format:check": {
-      "cache": false
+      "dependsOn": ["^build"]
     },
     "pr-check": {
-      "dependsOn": ["format:check", "lint", "type-check", "build", "test"]
+      "dependsOn": ["//#format:check", "lint", "type-check", "build", "test"]
     },
     "clean": {
       "cache": false

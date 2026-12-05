@@ -66,7 +66,7 @@ export function WaterFlowChart({
     <div style={{ height: `${height}px` }} className="w-full">
       <ResponsiveLine
         data={chartData}
-        theme={theme as any}
+        theme={theme}
         colors={[chartColors.brandSecondary]} // Cyan for water - thematically perfect
         margin={{ top: 20, right: 20, bottom: 60, left: 60 }}
         // X-axis configuration (time)

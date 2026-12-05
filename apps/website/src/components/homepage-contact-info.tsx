@@ -21,13 +21,16 @@ function ContactCard({ link }: ContactCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    // Reveal once, then stop observing.
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !isVisible) {
-            setIsVisible(true);
-          }
-        });
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
       },
       {
         threshold: 0.3, // Trigger when 30% of the card is visible
@@ -35,16 +38,9 @@ function ContactCard({ link }: ContactCardProps) {
       }
     );
 
-    if (cardRef.current) {
-      observer.observe(cardRef.current);
-    }
-
-    return () => {
-      if (cardRef.current) {
-        observer.unobserve(cardRef.current);
-      }
-    };
-  }, [isVisible]);
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <Link

@@ -57,9 +57,6 @@ next-env.d.ts
 # OS
 Thumbs.db
 
-# Prisma
-*.db
-*.db-journal
 
 # Playwright
 test-results/
