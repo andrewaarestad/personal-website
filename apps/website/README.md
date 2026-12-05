@@ -87,23 +87,7 @@ Or let AI agents add them for you via shadcn MCP!
 Create a `.env.local` file based on `.env.example`:
 
 ```env
-# DATABASE_URL - will be used when db-client is integrated
-# NEXT_PUBLIC_APP_URL - public URL of the app
-```
-
-## Database Integration
-
-The `@personal-website/db-client` package will be integrated for:
-
-- User management
-- Content management
-- Blog posts
-- Admin functionality
-
-Import the Prisma client:
-
-```typescript
-import { prisma } from "@personal-website/db-client";
+# NEXT_PUBLIC_GA_ID - Google Analytics measurement ID (optional; analytics is off when unset)
 ```
 
 ## Testing
@@ -165,7 +149,7 @@ Dark mode is supported via the `.dark` class on the `<html>` element.
 ## Best Practices
 
 1. **Server Components by Default**: Use Server Components unless interactivity is needed
-2. **Type Safety**: Leverage TypeScript and Prisma types
+2. **Type Safety**: Leverage TypeScript strict mode
 3. **Accessibility**: Follow WCAG guidelines, use semantic HTML
 4. **Performance**: Optimize images, minimize client-side JavaScript
 5. **SEO**: Use proper metadata, semantic HTML, and structured data

@@ -7,7 +7,6 @@ import {
   H1Section,
   H2Section,
   TextSection,
-  ImageSection,
   TextImageSection,
   DataVisualizationSection,
 } from "@/components/post-layout";

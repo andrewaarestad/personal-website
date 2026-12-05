@@ -15,7 +15,6 @@ export { DataVisualizationSection } from "./DataVisualizationSection";
 
 export type {
   PostSection,
-  PostSectionProps,
   H1SectionProps,
   H2SectionProps,
   TextSectionProps,

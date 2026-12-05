@@ -1,10 +1,11 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen } from "@testing-library/react";
+import type { ComponentProps } from "react";
 import { HomepageContactInfo } from "../homepage-contact-info";
 
 // Mock Next.js Link component
 vi.mock("next/link", () => ({
-  default: ({ children, href, ...props }: any) => (
+  default: ({ children, href, ...props }: ComponentProps<"a">) => (
     <a href={href} {...props}>
       {children}
     </a>
@@ -14,7 +15,7 @@ vi.mock("next/link", () => ({
 describe("HomepageContactInfo", () => {
   let observeMock: ReturnType<typeof vi.fn>;
   let unobserveMock: ReturnType<typeof vi.fn>;
-  let intersectionObserverMock: any;
+  let intersectionObserverMock: ReturnType<typeof vi.fn>;
 
   beforeEach(() => {
     // Mock IntersectionObserver
@@ -22,7 +23,7 @@ describe("HomepageContactInfo", () => {
     unobserveMock = vi.fn();
 
     intersectionObserverMock = vi.fn(function (
-      this: any,
+      this: Record<string, unknown>,
       callback: IntersectionObserverCallback,
       options?: IntersectionObserverInit
     ) {
@@ -35,11 +36,12 @@ describe("HomepageContactInfo", () => {
       this.options = options;
     });
 
-    global.IntersectionObserver = intersectionObserverMock as any as typeof IntersectionObserver;
+    vi.stubGlobal("IntersectionObserver", intersectionObserverMock);
   });
 
   afterEach(() => {
     vi.clearAllMocks();
+    vi.unstubAllGlobals();
   });
 
   describe("Component structure", () => {
@@ -165,13 +167,10 @@ describe("HomepageContactInfo", () => {
       render(<HomepageContactInfo />);
 
       // Check that at least one observer was created with expected options
-      const firstCall = intersectionObserverMock.mock.calls[0];
-      expect(firstCall).toBeDefined();
-
-      // The second argument should be the options
-      const options = firstCall[1];
-      expect(options).toHaveProperty("threshold");
-      expect(options.threshold).toBe(0.3);
+      expect(intersectionObserverMock).toHaveBeenCalledWith(
+        expect.any(Function),
+        expect.objectContaining({ threshold: 0.3 })
+      );
     });
 
     it("observes elements when rendered", () => {

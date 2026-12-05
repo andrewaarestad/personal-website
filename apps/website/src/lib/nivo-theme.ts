@@ -1,3 +1,5 @@
+import type { PartialTheme } from "@nivo/theming";
+
 /**
  * Shared Nivo chart theme matching the Electric Modern design system
  *
@@ -20,12 +22,14 @@
  * }
  * ```
  */
-export function getNivoTheme(isDark: boolean) {
+export function getNivoTheme(isDark: boolean): PartialTheme {
   return {
     // Typography - Match Inter font from design system
-    fontFamily: "Inter, system-ui, -apple-system, sans-serif",
-    fontSize: 14,
-    textColor: isDark ? "#9CA3AF" : "#6B7280", // text-secondary
+    text: {
+      fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+      fontSize: 14,
+      fill: isDark ? "#9CA3AF" : "#6B7280", // text-secondary
+    },
 
     // Background
     background: "transparent",
@@ -145,6 +149,9 @@ export function getNivoTheme(isDark: boolean) {
         fill: isDark ? "#E5E7EB" : "#1A1A1A",
         fontSize: 12,
         fontFamily: "Inter, system-ui, -apple-system, sans-serif",
+        outlineWidth: 0,
+        outlineColor: "transparent",
+        outlineOpacity: 1,
       },
     },
 
