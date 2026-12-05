@@ -10,13 +10,12 @@ import type { ImageSectionProps } from "./types";
  * @example
  * ```tsx
  * <ImageSection
- *   key="hero"
  *   imageUrl="/images/project-hero.jpg"
  *   alt="Project hero image showing the final product"
  * />
  * ```
  */
-export function ImageSection({ imageUrl, alt = "Project image" }: ImageSectionProps) {
+export function ImageSection({ imageUrl, alt }: ImageSectionProps) {
   return (
     <div className="aspect-square w-full max-w-[500px] mx-auto rounded-lg overflow-hidden bg-white p-6 border border-border-light">
       <div className="relative w-full h-full">
