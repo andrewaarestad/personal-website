@@ -39,7 +39,7 @@ export default function ProjectsPage() {
           {/* Driven by the content registry: dated entries newest-first, then undated
               legacy projects in registry order. See src/content/registry.ts. */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {getProjectIndexEntries().map((entry) => (
+            {getProjectIndexEntries().map((entry, index) => (
               <ProjectOverview
                 key={entry.path}
                 title={entry.title}
@@ -49,6 +49,8 @@ export default function ProjectsPage() {
                 imageFit={entry.image?.fit}
                 href={entry.path}
                 meta={<ContentMeta entry={entry} showAuthor={false} />}
+                // Only the first row is above the fold; the rest load lazily.
+                priority={index < 2}
               />
             ))}
           </div>

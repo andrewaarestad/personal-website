@@ -202,27 +202,8 @@
    ============================================ */
 
 @layer utilities {
-  /* Button Animations */
-  button,
-  a[role="button"],
-  .button {
-    transition:
-      transform 200ms ease-out,
-      box-shadow 200ms ease-out;
-  }
-
-  button:hover,
-  a[role="button"]:hover,
-  .button:hover {
-    transform: scale(1.02);
-  }
-
-  button:active,
-  a[role="button"]:active,
-  .button:active {
-    transform: scale(0.98);
-    transition-duration: 150ms;
-  }
+  /* Button hover/press scaling lives in components/ui/button.tsx, so it applies
+     to <Button> (including <Button asChild> links) and nothing else. */
 
   /* Card Animations - Hover Lift */
   /* Target shadcn Card components and custom card containers */
@@ -250,12 +231,13 @@
       box-shadow 200ms ease-out;
   }
 
-  input:focus,
-  textarea:focus,
-  select:focus {
+  /* Keyboard focus: a full-strength border plus a ring visible enough to find. */
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
     outline: none;
     border-color: hsl(var(--ring));
-    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.1);
+    box-shadow: 0 0 0 3px hsl(var(--ring) / 0.35);
   }
 
   /* Staggered Fade-In on Page Load */
