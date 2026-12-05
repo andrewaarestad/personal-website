@@ -12,7 +12,7 @@ import {
 } from "@/components/post-layout";
 import { WaterFlowChart } from "@/components/charts/WaterFlowChart";
 import { generateWaterFlowData } from "@/lib/sample-data";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 
 const PAGE_PATH = "/projects/fluid-water-meter";
 
@@ -51,7 +51,11 @@ export default function FLUIDWaterMeterPage() {
         />,
 
         <div key="github" className="text-center">
-          <GitHubButton text="View on GitHub" url="https://github.com/andrewaarestad/fluid-code" />
+          <ExternalLinkButton
+            icon="github"
+            text="View on GitHub"
+            url="https://github.com/andrewaarestad/fluid-code"
+          />
         </div>,
 
         // Section 5: The Technical Challenge

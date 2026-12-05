@@ -7,8 +7,9 @@ import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
 import { ScrollArrow } from "@/components/scroll-arrow";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import { siteAlternates } from "@/lib/publishing/metadata";
+import { SITE_REPO_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: siteAlternates("/"),
@@ -65,10 +66,7 @@ export default function HomePage() {
               This project is open source. Check out the code, see the commit history, and explore
               how AI-assisted development works in practice.
             </p>
-            <GitHubButton
-              text="View on GitHub"
-              url="https://github.com/andrewaarestad/personal-website"
-            />
+            <ExternalLinkButton icon="github" text="View on GitHub" url={SITE_REPO_URL} />
           </div>
         </PageContainer>
       </Section>

@@ -23,7 +23,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 
 export const metadata: Metadata = {
-  title: "Mood Board v1: Initial | Design Preview",
+  title: "Design Preview: Mood Board v1 (Initial)",
   description: "First iteration mood board showcasing the art studio aesthetic",
 };
 

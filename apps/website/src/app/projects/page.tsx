@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
 import { ProjectOverview } from "@/components/project-overview";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import { ContentMeta } from "@/components/content-meta";
 import { getProjectIndexEntries } from "@/content";
 import { siteAlternates } from "@/lib/publishing/metadata";
+import { GITHUB_PROFILE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Projects - Andrew Aarestad",
+  title: "Projects",
   description:
     "Things I've built - production ML systems, IoT devices, experimental algorithms, and technical rabbit holes worth documenting.",
   alternates: siteAlternates("/projects"),
@@ -61,7 +62,11 @@ export default function ProjectsPage() {
             <p className="text-body-lg text-text-secondary mb-4">
               Find the code for these projects and more:
             </p>
-            <GitHubButton text="View my GitHub profile" url="https://github.com/andrewaarestad" />
+            <ExternalLinkButton
+              icon="github"
+              text="View my GitHub profile"
+              url={GITHUB_PROFILE_URL}
+            />
           </div>
         </PageContainer>
       </Section>

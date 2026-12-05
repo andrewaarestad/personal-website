@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { HomepageHero } from "@/components/homepage-hero";
 
 export const metadata: Metadata = {
-  title: "Mobile Hero Component | Design Preview",
+  title: "Design Preview: Mobile Hero Component",
   description: "Mood board preview for homepage hero component on mobile screens",
 };
 

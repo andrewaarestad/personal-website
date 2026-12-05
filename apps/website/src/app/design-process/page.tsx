@@ -3,11 +3,12 @@ import { Button } from "@/components/ui/button";
 import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
 import { FeatureCard } from "@/components/ui/feature-card";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import type { Metadata } from "next";
 import { getPageMetadata } from "@/lib/publishing/metadata";
 import { ContentMeta } from "@/components/content-meta";
 import { ContentJsonLd } from "@/components/json-ld";
+import { SITE_REPO_URL } from "@/lib/site";
 
 const PAGE_PATH = "/design-process";
 
@@ -223,9 +224,10 @@ export default function DesignProcessPage() {
                 AI-assisted development workflow in action.
               </p>
             </div>
-            <GitHubButton
+            <ExternalLinkButton
+              icon="github"
               text="View on GitHub"
-              url="https://github.com/andrewaarestad/personal-website"
+              url={SITE_REPO_URL}
               className="mt-8"
             />
           </div>
