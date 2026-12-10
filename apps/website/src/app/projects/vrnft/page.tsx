@@ -10,7 +10,7 @@ import {
   TextSection,
   DataVisualizationSection,
 } from "@/components/post-layout";
-import { GitHubButton } from "@/components/ui/github-button";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import { RevealSimulator } from "@/components/vrnft/RevealSimulator";
 
 const PAGE_PATH = "/projects/vrnft";
@@ -68,7 +68,7 @@ export default function VrnftPage() {
         </DataVisualizationSection>,
 
         <div key="github-top" className="text-center">
-          <GitHubButton text="View on GitHub" url={REPO_URL} />
+          <ExternalLinkButton icon="github" text="View on GitHub" url={REPO_URL} />
         </div>,
 
         <H2Section key="typical-heading" text="How a reveal usually worked" />,
@@ -155,7 +155,7 @@ rank 1001+      Common`}
         />,
 
         <div key="github-bottom" className="text-center">
-          <GitHubButton text="View on GitHub" url={REPO_URL} />
+          <ExternalLinkButton icon="github" text="View on GitHub" url={REPO_URL} />
         </div>,
       ]}
     </PostLayout>

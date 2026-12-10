@@ -5,27 +5,37 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { MainContent } from "@/components/main-content";
 import { Footer } from "@/components/footer";
 import { ThemeProvider } from "@/providers/theme-provider";
-import { FEED_PATH, FEED_TITLE, SITE_URL } from "@/lib/site";
+import {
+  DEFAULT_AUTHOR,
+  DEFAULT_OG_IMAGE,
+  FEED_PATH,
+  FEED_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Andrew Aarestad",
-  description: "A modern personal website built with Next.js and AI-assisted development",
-  authors: [{ name: "Andrew Aarestad" }],
+  // Child pages set a bare title ("Projects"); the template appends the site name.
+  title: { default: SITE_NAME, template: `%s - ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  authors: [DEFAULT_AUTHOR],
   // RSS autodiscovery. No canonical here: it would be inherited by every page.
   alternates: {
     types: { "application/rss+xml": [{ url: FEED_PATH, title: FEED_TITLE }] },
   },
   openGraph: {
-    title: "Andrew Aarestad",
-    description: "A modern personal website built with Next.js and AI-assisted development",
-    images: [{ url: "/img/andrew_head.jpg" }],
+    siteName: SITE_NAME,
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [{ url: DEFAULT_OG_IMAGE }],
   },
   twitter: {
     card: "summary",
-    title: "Andrew Aarestad",
-    description: "A modern personal website built with Next.js and AI-assisted development",
-    images: ["/img/andrew_head.jpg"],
+    title: SITE_NAME,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
