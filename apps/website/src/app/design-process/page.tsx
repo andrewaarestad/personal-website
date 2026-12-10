@@ -165,9 +165,9 @@ export default function DesignProcessPage() {
                   Preview the homepage hero component designed for mobile screens. Three variants
                   following brand voice guidelines: direct, problem-solver, and understated expert.
                 </p>
-                <Link href="/design-preview/mobile-hero">
-                  <Button variant="info">View Mobile Hero →</Button>
-                </Link>
+                <Button asChild variant="info">
+                  <Link href="/design-preview/mobile-hero">View Mobile Hero →</Link>
+                </Button>
               </FeatureCard>
 
               {/* Design System Mood Board Link */}
@@ -177,9 +177,9 @@ export default function DesignProcessPage() {
                   Check out the comprehensive design system showcasing colors, typography,
                   components, and real-world examples. Built with the art studio aesthetic.
                 </p>
-                <Link href="/design-preview/v1-initial">
-                  <Button variant="brand">View Mood Board →</Button>
-                </Link>
+                <Button asChild variant="brand">
+                  <Link href="/design-preview/v1-initial">View Mood Board →</Link>
+                </Button>
               </FeatureCard>
 
               {/* Color Exploration Link */}
@@ -189,14 +189,13 @@ export default function DesignProcessPage() {
                   Explore 10 different color palette variations to find the perfect combination.
                   Compare vermillion with emerald, teal, purple, and more accent color options.
                 </p>
-                <Link href="/design-preview/color-exploration">
-                  <Button
-                    variant="outline"
-                    className="border-2 border-highlight hover:bg-highlight hover:text-white"
-                  >
-                    Explore Color Options →
-                  </Button>
-                </Link>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-2 border-highlight hover:bg-highlight hover:text-white"
+                >
+                  <Link href="/design-preview/color-exploration">Explore Color Options →</Link>
+                </Button>
               </FeatureCard>
             </div>
           </div>

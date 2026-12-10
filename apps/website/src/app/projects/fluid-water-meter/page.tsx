@@ -20,7 +20,7 @@ export const metadata: Metadata = getPageMetadata(PAGE_PATH);
 const REPO_URL = requireEntryLink(PAGE_PATH, "repositoryUrl");
 
 export default function FLUIDWaterMeterPage() {
-  // Generate sample water flow data for visualization
+  // Simulated, not recorded: the copy below says so. Generated once at build time.
   const waterFlowData = generateWaterFlowData();
 
   return (
@@ -104,10 +104,10 @@ export default function FLUIDWaterMeterPage() {
       <DataVisualizationSection
         title="Real-Time Flow Detection"
         description={
-          "5 minutes of ultrasonic data at 1Hz showing " +
+          "A simulated 5-minute trace at 1Hz illustrating " +
           "household usage: faucet at 30s, toilet flush " +
           "at 90s, shower at 2.5min. The signal processing " +
-          "pipeline extracted these patterns from noisy " +
+          "pipeline extracted patterns like these from noisy " +
           "sensor data in real time."
         }
       >

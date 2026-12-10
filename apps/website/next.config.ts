@@ -13,9 +13,10 @@ const nextConfig: NextConfig = {
     ],
   },
 
-  // Optimize for production
+  // Strip debug logging from production builds, but keep errors and warnings
+  // so real failures still reach the browser console.
   compiler: {
-    removeConsole: process.env.NODE_ENV === "production",
+    removeConsole: process.env.NODE_ENV === "production" ? { exclude: ["error", "warn"] } : false,
   },
 };
 

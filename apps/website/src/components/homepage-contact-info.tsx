@@ -12,19 +12,31 @@ const HOVER_COLOR: Record<SocialNetwork, string> = {
   email: "group-hover:text-brand",
 };
 
+/**
+ * "static": as rendered on the server, visible (also the no-JS state).
+ * "hidden": waiting below the fold for its reveal. "revealed": animated in.
+ */
+type RevealState = "static" | "hidden" | "revealed";
+
 function ContactCard({ link }: { link: SocialLink }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [reveal, setReveal] = useState<RevealState>("static");
   const cardRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const card = cardRef.current;
-    if (!card) return;
+    if (!card || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
 
+    // A card already on screen stays put; only cards below the fold animate in.
+    const rect = card.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+
+    setReveal("hidden");
     // Reveal once, then stop observing.
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setIsVisible(true);
+          setReveal("revealed");
           observer.disconnect();
         }
       },
@@ -44,7 +56,7 @@ function ContactCard({ link }: { link: SocialLink }) {
       href={link.url}
       {...(opensInNewTab(link.url) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`group flex items-center gap-4 p-6 bg-canvas rounded-xl border-2 border-border-default hover:border-current transition-all duration-700 ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        reveal === "hidden" ? "opacity-0 translate-y-8" : "opacity-100 translate-y-0"
       }`}
     >
       <div className={`text-black ${HOVER_COLOR[link.network]} transition-colors`}>

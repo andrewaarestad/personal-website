@@ -49,9 +49,9 @@ export default function HomePage() {
                 process mimics what I do with clients by starting with the foundations of visual
                 aesthetics and product vision.
               </p>
-              <Link href="/design-process">
-                <Button variant="brand">View Design Process →</Button>
-              </Link>
+              <Button asChild variant="brand">
+                <Link href="/design-process">View Design Process →</Link>
+              </Button>
             </FeatureCard>
           </div>
         </PageContainer>
