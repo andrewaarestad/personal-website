@@ -89,8 +89,8 @@ User: "Take screenshots of the mood board"
 
 You should:
 1. Ensure Playwright is installed
-2. Ensure playwright.config.ts exists
-3. Create/update design-tests/mood-boards/capture.spec.ts
+2. playwright.config.ts already exists (testDir: design-tests/)
+3. Create design-tests/mood-boards/capture.spec.ts (not checked in between rounds)
 4. Run: pnpm dev (in background if needed)
 5. Run: pnpm --filter @personal-website/website exec playwright test design-tests/
 6. Screenshots saved to: design/mood-boards/[iteration]/screenshots/
@@ -153,7 +153,7 @@ design/                         # Design documentation (root level)
     └── research-example.md
 
 apps/website/
-├── design-tests/               # Playwright automation
+├── design-tests/               # Playwright specs (created when needed)
 ├── src/app/
 │   ├── design-preview/         # Mood board pages
 │   │   └── [board]/page.tsx

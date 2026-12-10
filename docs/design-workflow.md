@@ -58,7 +58,7 @@ Since this workflow is designed for Claude Code mobile (cloud environment), we u
 ### Playwright
 
 - **Tool**: `@playwright/test` package
-- **Config**: `apps/website/playwright.config.ts` (to be created)
+- **Config**: `apps/website/playwright.config.ts` (exists; its `testDir` is `design-tests/`)
 - **Usage**: Programmatic Node.js API for screenshots and testing
 
 ### Vercel Deployment
@@ -85,7 +85,7 @@ apps/website/
 │       └── [iteration-name]/       # e.g., "v1-minimal", "v2-bold"
 │           ├── README.md           # Iteration notes & decisions
 │           └── screenshots/        # Generated screenshots
-├── design-tests/                   # Playwright tests for design
+├── design-tests/                   # Playwright tests for design (create when needed)
 │   ├── mood-boards/                # Tests that generate mood boards
 │   └── helpers/                    # Shared test utilities
 └── src/

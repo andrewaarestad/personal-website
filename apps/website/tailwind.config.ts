@@ -11,10 +11,10 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      // Font families (loaded via Google Fonts)
+      // Font families: self-hosted with next/font in app/layout.tsx
       fontFamily: {
         sans: [
-          "Inter",
+          "var(--font-inter)",
           "system-ui",
           "-apple-system",
           "BlinkMacSystemFont",
@@ -25,7 +25,7 @@ const config: Config = {
           "sans-serif",
         ],
         mono: [
-          '"JetBrains Mono"',
+          "var(--font-jetbrains-mono)",
           "ui-monospace",
           "SFMono-Regular",
           "Menlo",
@@ -162,6 +162,22 @@ const config: Config = {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
+      },
+      // ScrollArrow: three bounces, then rest.
+      keyframes: {
+        "bounce-three": {
+          "0%, 100%": {
+            transform: "translateY(0)",
+            animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)",
+          },
+          "50%": {
+            transform: "translateY(-25%)",
+            animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)",
+          },
+        },
+      },
+      animation: {
+        "bounce-three": "bounce-three 1s 3 forwards",
       },
       // Inline code in prose: drop the plugin's decorative backticks and use a subtle chip instead.
       typography: {

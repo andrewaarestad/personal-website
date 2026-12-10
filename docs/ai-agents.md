@@ -159,7 +159,7 @@ pnpm --filter @personal-website/website exec playwright install chromium
 **Configuration:**
 
 - Config file: `apps/website/playwright.config.ts`
-- Design tests: `apps/website/design-tests/`
+- Design tests: `apps/website/design-tests/` (created when needed; not checked in)
 - E2E tests: `apps/website/tests/e2e/` (future)
 
 **Usage Examples:**

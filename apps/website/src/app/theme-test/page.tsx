@@ -7,6 +7,8 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 
 export const metadata: Metadata = {
   title: "Dark Mode Theme Test",
+  // A development check page: keep it out of search results.
+  robots: { index: false, follow: false },
   description: "Test page for verifying dark mode implementation",
 };
 
@@ -33,7 +35,7 @@ export default function ThemeTestPage() {
               <h1 className="text-h1 font-extrabold text-foreground mb-4">Dark Mode Theme Test</h1>
               <p className="text-body-lg text-text-secondary max-w-2xl mx-auto">
                 This page demonstrates all colors and components in both light and dark modes.
-                Toggle the theme using the button in the top-right corner.
+                Toggle the theme with the switch in the footer.
               </p>
             </div>
 
