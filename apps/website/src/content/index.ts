@@ -149,6 +149,22 @@ export function requireEntry(path: string): ContentEntry {
   return entry;
 }
 
+/**
+ * A registered page's repository or paper link, for the page's own buttons, so
+ * the page and its metadata can't point at different URLs. Throws if unset.
+ */
+export function requireEntryLink(
+  path: string,
+  field: "repositoryUrl" | "paperUrl",
+  entries: readonly ContentEntry[] = contentEntries
+): string {
+  const url = getEntryByPath(path, entries)?.[field];
+  if (!url) {
+    throw new Error(`Content registry entry "${path}" has no ${field}.`);
+  }
+  return url;
+}
+
 /** Formats a project period for display, e.g. "2015–2018", "2022–present", "from 2022". */
 export function formatProjectPeriod(period: ProjectPeriod | undefined): string | undefined {
   if (!period) return undefined;

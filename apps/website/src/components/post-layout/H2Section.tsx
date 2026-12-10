@@ -8,7 +8,7 @@ import type { H2SectionProps } from "./types";
  *
  * @example
  * ```tsx
- * <H2Section key="overview" text="Project Overview" />
+ * <H2Section text="Project Overview" />
  * ```
  */
 export function H2Section({ text }: H2SectionProps) {

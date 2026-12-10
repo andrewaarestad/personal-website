@@ -14,7 +14,6 @@ import type { DataVisualizationSectionProps } from "./types";
  * const data = generateWaterFlowData();
  *
  * <DataVisualizationSection
- *   key="flow-viz"
  *   title="Real-Time Flow Detection"
  *   description="5-minute sample showing ultrasonic flow measurement at 1Hz sampling rate"
  * >

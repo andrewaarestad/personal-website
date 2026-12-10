@@ -8,7 +8,7 @@ import type { H1SectionProps } from "./types";
  *
  * @example
  * ```tsx
- * <H1Section key="title" text="Building a Modern IoT Platform" />
+ * <H1Section text="Building a Modern IoT Platform" />
  * ```
  */
 export function H1Section({ text }: H1SectionProps) {

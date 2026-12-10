@@ -1,45 +1,35 @@
+import type { ReactNode } from "react";
 import { PageContainer } from "@/components/ui/page-container";
 import { Section } from "@/components/ui/section";
-import type { PostSection } from "./types";
+import { cn } from "@/lib/utils";
 
 export interface PostLayoutProps {
-  /**
-   * Array of PostSection components to render
-   */
-  children: PostSection[];
-  /**
-   * Optional className for the main container
-   */
+  /** The post's sections, in order. */
+  children: ReactNode;
+  /** Optional className for the main container */
   className?: string;
 }
 
 /**
  * PostLayout - A consistent layout component for project/post pages
  *
- * Accepts an array of PostSection components and renders them in a
- * vertically stacked layout with consistent spacing and styling.
+ * Stacks its children vertically with consistent spacing and styling.
  *
  * @example
  * ```tsx
  * <PostLayout>
- *   {[
- *     <H1Section key="title" text="My Project" />,
- *     <TextSection key="intro" text="This is an introduction..." />,
- *     <ImageSection key="img1" imageUrl="/path/to/image.jpg" />,
- *   ]}
+ *   <PostHeader path="/projects/my-project" />
+ *   <TextSection text="This is an introduction..." />
+ *   <ImageSection imageUrl="/path/to/image.jpg" alt="What the image shows" />
  * </PostLayout>
  * ```
  */
 export function PostLayout({ children, className }: PostLayoutProps) {
   return (
-    <main className={`min-h-screen bg-canvas ${className || ""}`}>
+    <main className={cn("min-h-screen bg-canvas", className)}>
       <Section spacing="none">
         <PageContainer size="medium">
-          <article className="py-20 space-y-12">
-            {children.map((child) => (
-              <div key={child.key}>{child}</div>
-            ))}
-          </article>
+          <article className="py-20 space-y-12">{children}</article>
         </PageContainer>
       </Section>
     </main>

@@ -1,10 +1,4 @@
-import type { ReactElement, ReactNode } from "react";
-
-/**
- * Type for post section components
- * These can be any React element that includes a key prop
- */
-export type PostSection = ReactElement;
+import type { ReactNode } from "react";
 
 /**
  * Layout options for TextImageSection
@@ -39,7 +33,8 @@ export interface TextSectionProps {
  */
 export interface ImageSectionProps {
   imageUrl: string;
-  alt?: string;
+  /** Describe what the image shows; required for accessibility. */
+  alt: string;
 }
 
 /**
@@ -50,7 +45,8 @@ export interface TextImageSectionProps {
   text?: string;
   children?: ReactNode;
   imageUrl: string;
-  imageAlt?: string;
+  /** Describe what the image shows; required for accessibility. */
+  imageAlt: string;
   layout: TextImageSectionLayout;
 }
 

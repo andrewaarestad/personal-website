@@ -25,9 +25,7 @@ All paths above are relative to `apps/website/`. The canonical origin is
 // apps/website/src/app/projects/my-experiment/page.tsx
 import type { Metadata } from "next";
 import { getPageMetadata } from "@/lib/publishing/metadata";
-import { ContentMeta } from "@/components/content-meta";
-import { ContentJsonLd } from "@/components/json-ld";
-import { PostLayout, H1Section, TextSection } from "@/components/post-layout";
+import { PostLayout, PostHeader, TextSection } from "@/components/post-layout";
 
 const PAGE_PATH = "/projects/my-experiment";
 
@@ -35,23 +33,18 @@ export const metadata: Metadata = getPageMetadata(PAGE_PATH);
 
 export default function MyExperimentPage() {
   return (
-    <>
-      <ContentJsonLd path={PAGE_PATH} />
-      <PostLayout>
-        {[
-          <div key="title" className="mb-8">
-            <H1Section text="My Experiment" />
-            <ContentMeta path={PAGE_PATH} className="mt-6" />
-          </div>,
-          <TextSection key="intro" text="…" />,
-        ]}
-      </PostLayout>
-    </>
+    <PostLayout>
+      {/* H1, byline and JSON-LD, all from the registry entry */}
+      <PostHeader path={PAGE_PATH} />
+      <TextSection text="…" />
+    </PostLayout>
   );
 }
 ```
 
-`PostLayout` is optional; any layout works. Keep the page a Server Component and put
+`PostLayout` is optional; any layout works. Outside it, render `<ContentJsonLd path={PAGE_PATH} />`
+and `<ContentMeta path={PAGE_PATH} />` yourself. For a repository or paper button, read the URL
+from the registry with `requireEntryLink(PAGE_PATH, "repositoryUrl")` rather than repeating it. Keep the page a Server Component and put
 `"use client"` only on the interactive widgets it embeds, so the article text is in the
 prerendered HTML.
 
