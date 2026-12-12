@@ -13,7 +13,17 @@ const ESSAY_URL =
 
 type CreditStyle = "footnote" | "apologies";
 
-function OrwellHero({ credit }: { credit: CreditStyle }) {
+const TAGLINE_SEE_IT =
+  "Mostly I try to see what's in front of my nose. Turns out that's a constant struggle.";
+const TAGLINE_STRUGGLING = "Constantly struggling to see what's in front of my nose.";
+
+function OrwellHero({
+  credit,
+  tagline = TAGLINE_SEE_IT,
+}: {
+  credit: CreditStyle;
+  tagline?: string;
+}) {
   return (
     <section className="relative min-h-[60vh] flex items-center bg-gradient-to-br from-gradient-brand-subtle via-background to-gradient-brand-secondary-subtle">
       <div className="container mx-auto px-6 py-16 max-w-2xl">
@@ -22,8 +32,7 @@ function OrwellHero({ credit }: { credit: CreditStyle }) {
           <div>
             <h1 className="text-h1 font-extrabold text-foreground mb-4">Hi, I&apos;m Andrew.</h1>
             <p className="text-body-lg text-text-secondary">
-              Mostly I try to see what&apos;s in front of my nose. Turns out that&apos;s a constant
-              struggle.
+              {tagline}
               {credit === "footnote" && (
                 <sup className="ml-0.5">
                   <a
@@ -86,7 +95,7 @@ export default function TaglineOrwellPreview() {
         <OrwellHero credit="footnote" />
       </section>
 
-      <section>
+      <section className="border-b-8 border-border-light">
         <div className="container mx-auto px-6 py-6 bg-surface">
           <h2 className="text-h6 font-semibold text-black">B: &ldquo;With apologies&rdquo;</h2>
           <p className="text-body-sm text-text-secondary max-w-2xl">
@@ -94,6 +103,18 @@ export default function TaglineOrwellPreview() {
           </p>
         </div>
         <OrwellHero credit="apologies" />
+      </section>
+
+      <section>
+        <div className="container mx-auto px-6 py-6 bg-surface">
+          <h2 className="text-h6 font-semibold text-black">
+            C: &ldquo;Constantly struggling&rdquo; + &ldquo;With apologies&rdquo;
+          </h2>
+          <p className="text-body-sm text-text-secondary max-w-2xl">
+            A single, shorter line that leads with the struggle, with the same wink to Orwell.
+          </p>
+        </div>
+        <OrwellHero credit="apologies" tagline={TAGLINE_STRUGGLING} />
       </section>
     </main>
   );
