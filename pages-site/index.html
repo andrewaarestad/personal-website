@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About this repo · andrewaarestad.com</title>
+    <meta
+      name="description"
+      content="A short note on what andrewaarestad.com is and how it was built with AI coding agents."
+    />
+    <style>
+      :root {
+        --canvas: #fafafa;
+        --surface: #ffffff;
+        --text: #1a1a1a;
+        --muted: #6b7280;
+        --border: #e5e7eb;
+        --brand: #ef4444;
+        --brand-dark: #dc2626;
+        --secondary-light: #cffafe;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --canvas: #0f1419;
+          --surface: #161c23;
+          --text: #e5e7eb;
+          --muted: #9ca3af;
+          --border: #2a323c;
+          --brand-dark: #f87171;
+          --secondary-light: #164e63;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--canvas);
+        color: var(--text);
+        font:
+          17px/1.65 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Inter,
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 42rem;
+        margin: 0 auto;
+        padding: 4rem 1.25rem 5rem;
+      }
+      .eyebrow {
+        color: var(--brand);
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 5vw, 2.75rem);
+        line-height: 1.15;
+        margin: 0.4rem 0 1rem;
+      }
+      h2 {
+        font-size: 1.25rem;
+        margin: 2.5rem 0 0.5rem;
+      }
+      p,
+      li {
+        color: var(--text);
+      }
+      .lede {
+        font-size: 1.15rem;
+        color: var(--muted);
+      }
+      a {
+        color: var(--brand-dark);
+      }
+      code {
+        background: var(--secondary-light);
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+        font-size: 0.9em;
+      }
+      ol.timeline {
+        list-style: none;
+        padding: 0;
+        border-left: 2px solid var(--border);
+      }
+      ol.timeline li {
+        position: relative;
+        padding: 0 0 1.1rem 1.25rem;
+      }
+      ol.timeline li::before {
+        content: "";
+        position: absolute;
+        left: -6px;
+        top: 0.55em;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--brand);
+      }
+      .when {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .note {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 1rem 1.25rem;
+        font-size: 0.95rem;
+      }
+      footer {
+        margin-top: 3rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="eyebrow">About this repository</div>
+      <h1>A personal website, mostly written by AI agents</h1>
+      <p class="lede">
+        This repo is the source for
+        <a href="https://www.andrewaarestad.com">andrewaarestad.com</a>, a portfolio of AI/ML and
+        engineering projects. It doubles as a running experiment in building a real site with AI
+        coding agents doing most of the typing.
+      </p>
+
+      <h2>What the site is</h2>
+      <p>
+        A home page, a set of project write-ups (an ultrasonic water meter, RNA decay kinetics
+        modeling, an on-chain Rubik's cube, a fair NFT rarity reveal and more), and the usual
+        plumbing: sitemap, RSS, structured metadata and analytics. It runs on Vercel.
+      </p>
+
+      <h2>How it was built</h2>
+      <p>
+        The work started on November 1, 2025, in the early days of Claude Code on the web. Almost
+        every change since has gone through the same loop: describe the change to an agent, let it
+        work on a <code>claude/*</code> branch, open a pull request, have CI check it, review,
+        merge.
+      </p>
+      <ul>
+        <li>
+          <strong>Design first.</strong> Before any pages existed, the agents drafted brand
+          guidelines, a voice and tone guide, a color system and mood boards. Those docs in
+          <code>design/</code> still steer new work.
+        </li>
+        <li>
+          <strong>Docs written for agents.</strong> <code>CLAUDE.md</code> and the guides in
+          <code>docs/</code> tell an agent how the repo is laid out, how to publish a page and which
+          checks must pass.
+        </li>
+        <li>
+          <strong>Guardrails in CI.</strong> Every pull request runs formatting, lint, type checks,
+          build and tests, so an agent's work has to pass the same bar as anyone's.
+        </li>
+        <li>
+          <strong>More than one agent.</strong> Most commits are co-authored by Claude, and a
+          handful by GitHub Copilot's coding agent.
+        </li>
+      </ul>
+
+      <h2>Stack</h2>
+      <p>
+        Next.js 15 (App Router, React 19), TypeScript in strict mode, Tailwind CSS with shadcn/ui, a
+        Turborepo monorepo on pnpm, Vitest and Testing Library, GitHub Actions and Vercel.
+      </p>
+
+      <h2>Timeline</h2>
+      <ol class="timeline">
+        <li>
+          <span class="when">Nov 2025</span>
+          First commit, monorepo setup, Vercel deploys, design-first docs, brand foundation, mood
+          boards, then the home page, projects page, dark mode and the post layout system.
+        </li>
+        <li>
+          <span class="when">Feb – Jul 2026</span>
+          Site updates, analytics, and new project pages for RNA decay kinetics and the FLUID water
+          meter.
+        </li>
+        <li>
+          <span class="when">Oct 2026</span>
+          A typed content registry with sitemap, RSS and structured metadata, plus two interactive
+          project pages.
+        </li>
+        <li>
+          <span class="when">Dec 2026</span>
+          A review-and-cleanup pass: real CI checks, centralized site constants, bug fixes and
+          housekeeping. And this page, as a first test of GitHub Pages.
+        </li>
+      </ol>
+
+      <h2>Which models?</h2>
+      <div class="note">
+        <p style="margin-top: 0">
+          Honest answer: the record is incomplete. The early commits are simply co-authored by
+          "Claude" without naming a model. The first commits that do name one are from 2026: Claude
+          Opus 4.7 in May and Claude Opus 4.8 in July.
+        </p>
+        <p style="margin-bottom: 0">
+          The commit history and pull requests are the full record of who (and what) wrote each
+          change.
+        </p>
+      </div>
+
+      <footer>
+        <a href="https://github.com/andrewaarestad/personal-website">Source on GitHub</a> ·
+        <a href="https://www.andrewaarestad.com">andrewaarestad.com</a>
+      </footer>
+    </main>
+  </body>
+</html>
