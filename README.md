@@ -9,6 +9,8 @@
 
 This repository houses a personal website with a focus on modern web technologies and AI-assisted development workflows. It serves as both a functional website and a public example of how AI agents can effectively contribute to software development.
 
+**[How this site was built →](https://andrewaarestad.github.io/personal-website/)** A short page (served by GitHub Pages from [`pages-site/`](./pages-site/)) on what this site is and how it was built with AI coding agents.
+
 ### Tech Stack
 
 - **Framework**: Next.js 15 (App Router, React 19)
